@@ -29,7 +29,7 @@ namespace Sardanapal.Identity.Localization {
         private static global::System.Globalization.CultureInfo resourceCulture;
         
         [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
-        internal Identity_Messages() {
+        public Identity_Messages() {
         }
         
         /// <summary>
@@ -61,15 +61,6 @@ namespace Sardanapal.Identity.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The new password must be different from the old password..
-        /// </summary>
-        public static string DifferentPassword {
-            get {
-                return ResourceManager.GetString("DifferentPassword", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Too many failed attempts. Please try again in {0} minute(s)..
         /// </summary>
         public static string AccountLockedOut {
@@ -84,6 +75,15 @@ namespace Sardanapal.Identity.Localization {
         public static string AlreadyVerified {
             get {
                 return ResourceManager.GetString("AlreadyVerified", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The new password must be different from the old password..
+        /// </summary>
+        public static string DifferentPassword {
+            get {
+                return ResourceManager.GetString("DifferentPassword", resourceCulture);
             }
         }
         
@@ -160,8 +160,7 @@ namespace Sardanapal.Identity.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Password must have:
-        ///- At least {0} characters.
+        ///   Looks up a localized string similar to Password must have: - At least {0} characters.
         /// </summary>
         public static string InvalidPassword {
             get {
@@ -170,10 +169,7 @@ namespace Sardanapal.Identity.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Password must have:
-        ///- At least {0} characters
-        ///- At least a Uppercase letter
-        ///- At least a Lowercase letter.
+        ///   Looks up a localized string similar to Password must have: - At least {0} characters - At least a Uppercase letter - At least a Lowercase letter.
         /// </summary>
         public static string InvalidPasswordWithCapitalLetter {
             get {
@@ -227,22 +223,11 @@ namespace Sardanapal.Identity.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Username must have:
-        ///- characters
-        ///- At least {0} characters.
+        ///   Looks up a localized string similar to Username must have: - characters - At least {0} characters.
         /// </summary>
         public static string InvalidUsername {
             get {
                 return ResourceManager.GetString("InvalidUsername", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to We cannot send a new Code for {0} minutes..
-        /// </summary>
-        public static string OtpCooldown {
-            get {
-                return ResourceManager.GetString("OtpCooldown", resourceCulture);
             }
         }
         
@@ -256,6 +241,15 @@ namespace Sardanapal.Identity.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to We cannot send a new Code for {0} minutes..
+        /// </summary>
+        public static string OtpCooldown {
+            get {
+                return ResourceManager.GetString("OtpCooldown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Entered phone number doesn&apos;t exist..
         /// </summary>
         public static string PhonenumberNotFound {
@@ -265,11 +259,29 @@ namespace Sardanapal.Identity.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Password is required..
+        /// </summary>
+        public static string RequiredPassword {
+            get {
+                return ResourceManager.GetString("RequiredPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to User with entered credentials is not found..
         /// </summary>
         public static string UserNotFound {
             get {
                 return ResourceManager.GetString("UserNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Password is required..
+        /// </summary>
+        public static string RequiredPassword {
+            get {
+                return ResourceManager.GetString("RequiredPassword", resourceCulture);
             }
         }
         

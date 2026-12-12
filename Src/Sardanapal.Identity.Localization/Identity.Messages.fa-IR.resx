@@ -193,6 +193,9 @@
   <data name="UserNotFound" xml:space="preserve">
     <value>کاربری با مشخصات وارد شده یافت نشد.</value>
   </data>
+  <data name="RequiredPassword" xml:space="preserve">
+    <value>رمز عبور الزامی است.</value>
+  </data>
   <data name="WrongPassword" xml:space="preserve">
     <value>نام کاربری یا گذروازه وارد شده صحبح نمی باشد.</value>
   </data>

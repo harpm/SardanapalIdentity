@@ -196,6 +196,9 @@
   <data name="UserNotFound" xml:space="preserve">
     <value>User with entered credentials is not found.</value>
   </data>
+  <data name="RequiredPassword" xml:space="preserve">
+    <value>Password is required.</value>
+  </data>
   <data name="WrongPassword" xml:space="preserve">
     <value>Entered password or username is wrong.</value>
   </data>
