@@ -275,16 +275,7 @@ namespace Sardanapal.Identity.Localization {
                 return ResourceManager.GetString("UserNotFound", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Password is required..
-        /// </summary>
-        public static string RequiredPassword {
-            get {
-                return ResourceManager.GetString("RequiredPassword", resourceCulture);
-            }
-        }
-        
+
         /// <summary>
         ///   Looks up a localized string similar to Entered password or username is wrong..
         /// </summary>
