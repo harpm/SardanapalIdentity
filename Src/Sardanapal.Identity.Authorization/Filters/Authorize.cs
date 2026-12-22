@@ -1,5 +1,6 @@
 
 using System.Net;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.Extensions.DependencyInjection;
@@ -30,7 +31,8 @@ public class AuthorizeAttribute : ActionFilterAttribute
             }
 
             if (idHolder.IsAuthorized && idHolder.Claims != null
-                && idHolder.Claims.HasClaim(SdClaimTypes.MustChangePassword, "true"))
+                && idHolder.Claims.HasClaim(SdClaimTypes.MustChangePassword, "true")
+                && context.HttpContext.GetEndpoint()?.Metadata.GetMetadata<AllowFirstPasswordChangeAttribute>() is null)
             {
                 context.HttpContext.Response.StatusCode = (int)HttpStatusCode.Forbidden;
                 context.Result = new ObjectResult(new { message = "Password change required." })

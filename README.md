@@ -25,4 +25,25 @@ To get started with Sardanapal Identity, follow these steps:
 2. Add the nuget profile using the package and url Given in the email response
 3. install the provided nuget packages accordingly
 
+## First password change
+
+Register authentication as usual, then enable password-change enforcement after routing and authentication.
+
+```csharp
+app.UseRouting();
+app.UseSardanapalAuthentication();
+app.UseSardanapalFirstPasswordChange();
+app.MapControllers();
+```
+
+Import `Sardanapal.Identity.Authorization` for the extension. Requests with the
+`must_change_pw=true` claim receive HTTP 403 until the password is changed.
+Mark the password-change action with
+`[AllowFirstPasswordChange]` from `Sardanapal.Identity.Authorization.Filters`.
+Keep `[Authorize]` on that action to require an authenticated user.
+The exemption only skips the password-change restriction.
+
+The middleware uses the scoped `IIdentityProvider` populated by
+`UseSardanapalAuthentication`. Unmatched routes pass through to the next middleware.
+
 ### Thanks for your attention

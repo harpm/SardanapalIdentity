@@ -39,4 +39,10 @@ public static class Configuration
 
         return app;
     }
+
+    public static IApplicationBuilder UseSardanapalFirstPasswordChange(this IApplicationBuilder app)
+    {
+        app.UseMiddleware<FirstPasswordMiddleware>();
+        return app;
+    }
 }
