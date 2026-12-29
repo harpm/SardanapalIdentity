@@ -1,17 +1,14 @@
+using Xunit;
+using NSubstitute;
 using FluentAssertions;
 using Microsoft.Extensions.Logging.Abstractions;
-using NSubstitute;
-using Sardanapal.Identity.Contract.IModel;
 using Sardanapal.Identity.Contract.IService;
 using Sardanapal.Identity.Localization;
 using Sardanapal.Identity.Services.Services.AccountService;
-using Sardanapal.Identity.Share.Static;
-using Sardanapal.Identity.ViewModel.Models;
 using Sardanapal.Identity.ViewModel.Models.Account;
 using Sardanapal.Identity.ViewModel.Otp;
 using Sardanapal.ViewModel.Models;
 using Sardanapal.ViewModel.Response;
-using Xunit;
 
 namespace Sardanapal.Identity.Services.Tests.Unit;
 
@@ -99,6 +96,11 @@ public sealed class FakeUserManager : IUserManager<long, TestUser, UserSearchVM,
     public Task<IResponse<GridVM<long, SelectOptionVM<long, object>>>> GetDictionary(GridSearchModelVM<long, UserSearchVM> SearchModel = null, CancellationToken ct = default) => throw new NotSupportedException();
     public Task<IResponse<string>> ResolveTitle(long Id, CancellationToken ct = default) => throw new NotSupportedException();
     public Task<IResponse<byte[]>> GetExcel<T>(GridSearchModelVM<long, UserSearchVM> SearchModel = null, CancellationToken ct = default) where T : class => throw new NotSupportedException();
+
+    public async Task<IResponse<bool>> CanDelete(long Id, CancellationToken ct = default)
+    {
+        return new Response<bool>("FakeUser", OperationType.Delete, NullLogger.Instance) { Data = true };
+    }
 }
 
 public sealed class TestableOtpAccountService
